@@ -22,11 +22,11 @@ export default function Landing() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
               <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-6">
-                Quality Healthcare <br/>
-                <span className="text-blue-200">From Anywhere</span>
+                Dr. Wangyle's <br/>
+                <span className="text-blue-200">Teleclinic</span>
               </h1>
               <p className="text-xl text-blue-100 mb-8 leading-relaxed">
-                Connect with certified doctors instantly. Get professional medical consultations, prescriptions, and follow-up care from the comfort of your home.
+                Connect with Dr. Wangyle for professional medical consultations, prescriptions, and follow-up care from the comfort of your home.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button
@@ -56,7 +56,7 @@ export default function Landing() {
                 </div>
                 <div className="flex items-center">
                   <Award className="mr-2 h-4 w-4" />
-                  <span className="text-sm">Licensed Doctors</span>
+                  <span className="text-sm">Licensed Doctor</span>
                 </div>
               </div>
             </div>
@@ -69,7 +69,7 @@ export default function Landing() {
               <div className="absolute -bottom-6 -left-6 bg-white rounded-lg p-4 shadow-lg">
                 <div className="flex items-center space-x-3">
                   <div className="w-3 h-3 bg-healthcare-green rounded-full animate-pulse"></div>
-                  <span className="text-slate-700 font-medium">500+ Doctors Online</span>
+                  <span className="text-slate-700 font-medium">Dr. Wangyle Available</span>
                 </div>
               </div>
             </div>

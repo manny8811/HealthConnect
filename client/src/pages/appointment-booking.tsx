@@ -55,10 +55,7 @@ export default function AppointmentBooking() {
     retry: false,
   });
 
-  const { data: availableDoctors } = useQuery({
-    queryKey: isEmergency ? ["/api/doctors/emergency"] : ["/api/doctors/available"],
-    retry: false,
-  });
+  // Fixed to Dr. Wangyle - no need to query multiple doctors
 
   const { data: pricing } = useQuery({
     queryKey: ["/api/pricing"],
@@ -122,10 +119,10 @@ export default function AppointmentBooking() {
       return;
     }
 
-    if (!selectedDate || !selectedTime || !selectedDoctor) {
+    if (!selectedDate || !selectedTime) {
       toast({
         title: "Missing Information",
-        description: "Please select date, time, and doctor.",
+        description: "Please select date and time.",
         variant: "destructive",
       });
       return;
@@ -136,7 +133,7 @@ export default function AppointmentBooking() {
     appointmentDateTime.setHours(parseInt(hours), parseInt(minutes || "0"));
 
     const bookingData = {
-      doctorId: selectedDoctor,
+      doctorId: "dr-wangyle", // Fixed doctor ID for Dr. Wangyle
       consultationType,
       appointmentDate: appointmentDateTime.toISOString(),
       isEmergency,
@@ -176,7 +173,7 @@ export default function AppointmentBooking() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="text-center mb-12">
           <h1 className="text-3xl md:text-4xl font-bold text-slate-800 mb-4">
-            {isEmergency ? "Emergency Consultation Booking" : "Book Your Appointment"}
+            {isEmergency ? "Emergency Consultation with Dr. Wangyle" : "Book Your Appointment with Dr. Wangyle"}
           </h1>
           <p className="text-xl text-slate-600">Choose your preferred time and consultation type</p>
         </div>
@@ -274,27 +271,24 @@ export default function AppointmentBooking() {
               </CardContent>
             </Card>
 
-            {/* Doctor Selection */}
+            {/* Doctor Information */}
             <Card className="mt-6">
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2">
                   <User className="h-5 w-5" />
-                  <span>Select Doctor</span>
+                  <span>Your Doctor</span>
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <Select value={selectedDoctor} onValueChange={setSelectedDoctor}>
-                  <SelectTrigger data-testid="select-doctor">
-                    <SelectValue placeholder="Choose an available doctor" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {availableDoctors?.map((doctor: any) => (
-                      <SelectItem key={doctor.id} value={doctor.id}>
-                        Dr. {doctor.fullName} - {doctor.specialization}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <div className="flex items-center space-x-4 p-4 bg-blue-50 rounded-lg">
+                  <div className="w-12 h-12 bg-medical-blue rounded-full flex items-center justify-center">
+                    <User className="h-6 w-6 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-slate-800">Dr. Wangyle</h3>
+                    <p className="text-slate-600">General Medicine & Family Care</p>
+                  </div>
+                </div>
               </CardContent>
             </Card>
           </div>
@@ -328,10 +322,7 @@ export default function AppointmentBooking() {
                   <div className="flex justify-between items-center">
                     <span className="text-slate-600">Doctor:</span>
                     <span className="font-semibold" data-testid="text-selected-doctor">
-                      {selectedDoctor 
-                        ? `Dr. ${availableDoctors?.find((d: any) => d.id === selectedDoctor)?.fullName}`
-                        : "Not selected"
-                      }
+                      Dr. Wangyle
                     </span>
                   </div>
                 </div>

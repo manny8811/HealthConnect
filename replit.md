@@ -1,10 +1,10 @@
-# MediConnect - Telemedicine Platform
+# Dr. Wangyle's Teleclinic
 
 ## Overview
 
-MediConnect is a comprehensive telemedicine platform that enables patients to connect with certified doctors for virtual consultations. The application provides multiple consultation types (video, audio, chat, emergency), appointment booking with time slots, prescription management, and payment processing through Razorpay integration.
+Dr. Wangyle's Teleclinic is a specialized telemedicine platform for Dr. Wangyle's medical practice. The application enables patients to book virtual consultations with Dr. Wangyle through multiple consultation types (video, audio, chat, emergency), appointment booking with time slots, prescription management, and payment processing through Razorpay integration.
 
-The platform supports both patient and doctor user roles, with distinct dashboards and workflows for each user type. Patients can register, book appointments, and receive medical care remotely, while doctors can manage their appointments, conduct consultations, and issue prescriptions.
+The platform focuses on a single-doctor practice, allowing patients to register, book appointments directly with Dr. Wangyle, and receive personalized medical care remotely. Dr. Wangyle can manage appointments, conduct consultations, and issue prescriptions through a dedicated dashboard.
 
 ## Recent Changes (Jan 2025)
 - **Payment System**: Switched from Stripe to Razorpay for Indian market compatibility

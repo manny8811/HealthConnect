@@ -32,7 +32,7 @@ export default function Navigation() {
           <div className="flex items-center space-x-8">
             <Link href="/" className="flex items-center space-x-2">
               <Stethoscope className="text-medical-blue h-8 w-8" />
-              <span className="font-bold text-xl text-slate-800">MediConnect</span>
+              <span className="font-bold text-lg sm:text-xl text-slate-800">Dr. Wangyle's Teleclinic</span>
             </Link>
             <div className="hidden md:flex space-x-6">
               {navItems.map((item) => (
