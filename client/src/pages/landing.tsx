@@ -1,0 +1,189 @@
+import { Stethoscope, Video, Phone, MessageCircle, Ambulance, Shield, Clock, Award } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import Navigation from "@/components/navigation";
+import ConsultationTypes from "@/components/consultation-types";
+
+export default function Landing() {
+  const handleGetStarted = () => {
+    window.location.href = "/api/login";
+  };
+
+  const handleEmergencyConsult = () => {
+    window.location.href = "/api/login";
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50">
+      <Navigation />
+      
+      {/* Hero Section */}
+      <section className="bg-gradient-to-br from-medical-blue to-blue-700 text-white py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-6">
+                Quality Healthcare <br/>
+                <span className="text-blue-200">From Anywhere</span>
+              </h1>
+              <p className="text-xl text-blue-100 mb-8 leading-relaxed">
+                Connect with certified doctors instantly. Get professional medical consultations, prescriptions, and follow-up care from the comfort of your home.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button
+                  onClick={handleGetStarted}
+                  data-testid="button-consultation"
+                  className="bg-white text-medical-blue px-8 py-4 rounded-lg font-semibold hover:bg-gray-50 transition-colors h-auto"
+                >
+                  Book Consultation
+                </Button>
+                <Button
+                  onClick={handleEmergencyConsult}
+                  data-testid="button-emergency"
+                  className="bg-emergency-red text-white px-8 py-4 rounded-lg font-semibold hover:bg-red-700 transition-colors h-auto"
+                >
+                  <Ambulance className="mr-2 h-5 w-5" />
+                  Emergency Consult
+                </Button>
+              </div>
+              <div className="flex items-center mt-8 space-x-6 text-blue-100">
+                <div className="flex items-center">
+                  <Shield className="mr-2 h-4 w-4" />
+                  <span className="text-sm">HIPAA Compliant</span>
+                </div>
+                <div className="flex items-center">
+                  <Clock className="mr-2 h-4 w-4" />
+                  <span className="text-sm">24/7 Available</span>
+                </div>
+                <div className="flex items-center">
+                  <Award className="mr-2 h-4 w-4" />
+                  <span className="text-sm">Licensed Doctors</span>
+                </div>
+              </div>
+            </div>
+            <div className="relative">
+              <img
+                src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+                alt="Professional doctor conducting online consultation"
+                className="rounded-xl shadow-2xl w-full h-auto"
+              />
+              <div className="absolute -bottom-6 -left-6 bg-white rounded-lg p-4 shadow-lg">
+                <div className="flex items-center space-x-3">
+                  <div className="w-3 h-3 bg-healthcare-green rounded-full animate-pulse"></div>
+                  <span className="text-slate-700 font-medium">500+ Doctors Online</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Consultation Types */}
+      <ConsultationTypes onBooking={handleGetStarted} />
+
+      {/* Features Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Why Choose MediConnect?</h2>
+            <p className="text-xl text-slate-600 max-w-2xl mx-auto">Professional healthcare that puts your convenience and safety first</p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="text-center">
+              <div className="bg-medical-blue bg-opacity-10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Shield className="text-medical-blue h-8 w-8" />
+              </div>
+              <h3 className="text-xl font-semibold text-slate-800 mb-4">Secure & Private</h3>
+              <p className="text-slate-600">HIPAA-compliant platform ensuring your medical data stays private and secure</p>
+            </div>
+            
+            <div className="text-center">
+              <div className="bg-healthcare-green bg-opacity-10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Clock className="text-healthcare-green h-8 w-8" />
+              </div>
+              <h3 className="text-xl font-semibold text-slate-800 mb-4">Available 24/7</h3>
+              <p className="text-slate-600">Emergency consultations available round the clock with qualified doctors</p>
+            </div>
+            
+            <div className="text-center">
+              <div className="bg-purple-600 bg-opacity-10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Award className="text-purple-600 h-8 w-8" />
+              </div>
+              <h3 className="text-xl font-semibold text-slate-800 mb-4">Licensed Doctors</h3>
+              <p className="text-slate-600">All our doctors are licensed professionals with verified credentials</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-slate-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-6">Ready to Get Started?</h2>
+          <p className="text-xl text-slate-600 mb-8">Join thousands of patients who trust MediConnect for their healthcare needs</p>
+          <Button
+            onClick={handleGetStarted}
+            data-testid="button-get-started"
+            className="bg-medical-blue text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors h-auto text-lg"
+          >
+            Get Started Today
+          </Button>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-slate-800 text-white py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-4 gap-8">
+            <div>
+              <div className="flex items-center space-x-2 mb-6">
+                <Stethoscope className="text-medical-blue h-8 w-8" />
+                <span className="font-bold text-xl">MediConnect</span>
+              </div>
+              <p className="text-slate-300 mb-6">Professional telemedicine platform connecting patients with certified healthcare providers worldwide.</p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-lg mb-6">Services</h3>
+              <ul className="space-y-3 text-slate-300">
+                <li>Video Consultations</li>
+                <li>Audio Consultations</li>
+                <li>Chat Support</li>
+                <li>Emergency Care</li>
+                <li>Prescription Services</li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-semibold text-lg mb-6">Support</h3>
+              <ul className="space-y-3 text-slate-300">
+                <li>Help Center</li>
+                <li>Privacy Policy</li>
+                <li>Terms of Service</li>
+                <li>Insurance</li>
+                <li>Contact Us</li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-semibold text-lg mb-6">Contact</h3>
+              <div className="space-y-3 text-slate-300">
+                <div className="flex items-center">
+                  <Phone className="mr-3 h-4 w-4" />
+                  <span>+1 (800) 123-4567</span>
+                </div>
+                <div className="flex items-center">
+                  <span>support@mediconnect.com</span>
+                </div>
+                <div className="flex items-center">
+                  <Clock className="mr-3 h-4 w-4" />
+                  <span>24/7 Emergency Support</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="border-t border-slate-700 mt-12 pt-8 text-center text-slate-400">
+            <p>&copy; 2024 MediConnect. All rights reserved. Licensed healthcare platform.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
