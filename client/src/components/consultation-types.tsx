@@ -25,7 +25,7 @@ export default function ConsultationTypes({ onBooking }: ConsultationTypesProps)
               <h3 className="text-xl font-semibold text-slate-800 mb-4">Video Consultation</h3>
               <p className="text-slate-600 mb-6">Face-to-face consultation with your doctor for comprehensive care</p>
               <div className="text-center mb-6">
-                <span className="text-3xl font-bold text-medical-blue">$45</span>
+                <span className="text-3xl font-bold text-medical-blue">₹300</span>
                 <span className="text-slate-600 ml-2">per session</span>
               </div>
               <ul className="text-sm text-slate-600 space-y-2 mb-8 text-left">
@@ -65,7 +65,7 @@ export default function ConsultationTypes({ onBooking }: ConsultationTypesProps)
               <h3 className="text-xl font-semibold text-slate-800 mb-4">Audio Consultation</h3>
               <p className="text-slate-600 mb-6">Voice-only consultation for quick medical advice and guidance</p>
               <div className="text-center mb-6">
-                <span className="text-3xl font-bold text-healthcare-green">$25</span>
+                <span className="text-3xl font-bold text-healthcare-green">₹200</span>
                 <span className="text-slate-600 ml-2">per session</span>
               </div>
               <ul className="text-sm text-slate-600 space-y-2 mb-8 text-left">
@@ -105,7 +105,7 @@ export default function ConsultationTypes({ onBooking }: ConsultationTypesProps)
               <h3 className="text-xl font-semibold text-slate-800 mb-4">Chat Consultation</h3>
               <p className="text-slate-600 mb-6">Text-based consultation for non-urgent medical questions</p>
               <div className="text-center mb-6">
-                <span className="text-3xl font-bold text-purple-600">$15</span>
+                <span className="text-3xl font-bold text-purple-600">₹100</span>
                 <span className="text-slate-600 ml-2">per session</span>
               </div>
               <ul className="text-sm text-slate-600 space-y-2 mb-8 text-left">
@@ -146,7 +146,7 @@ export default function ConsultationTypes({ onBooking }: ConsultationTypesProps)
                 Emergency Consultation
               </h3>
               <p className="text-red-100">Immediate medical attention when you need it most. Available 24/7 with instant doctor connection.</p>
-              <p className="text-red-200 font-semibold mt-2">Starting from $75 - Priority access to available doctors</p>
+              <p className="text-red-200 font-semibold mt-2">Starting from ₹450 - Priority access to available doctors</p>
             </div>
             <Button 
               onClick={onBooking}

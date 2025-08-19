@@ -174,21 +174,21 @@ export default function Landing() {
             <div>
               <h3 className="font-semibold text-lg mb-6">Services</h3>
               <ul className="space-y-3 text-slate-300">
-                <li>Video Consultations</li>
-                <li>Audio Consultations</li>
-                <li>Chat Support</li>
-                <li>Emergency Care</li>
-                <li>Prescription Services</li>
+                <li><button className="hover:text-white transition-colors text-left" onClick={() => handleDemoLogin("patient")}>Video Consultations</button></li>
+                <li><button className="hover:text-white transition-colors text-left" onClick={() => handleDemoLogin("patient")}>Audio Consultations</button></li>
+                <li><button className="hover:text-white transition-colors text-left" onClick={() => handleDemoLogin("patient")}>Chat Support</button></li>
+                <li><button className="hover:text-white transition-colors text-left" onClick={() => handleDemoLogin("patient")}>Emergency Care</button></li>
+                <li><button className="hover:text-white transition-colors text-left" onClick={() => handleDemoLogin("patient")}>Prescription Services</button></li>
               </ul>
             </div>
             <div>
               <h3 className="font-semibold text-lg mb-6">Support</h3>
               <ul className="space-y-3 text-slate-300">
-                <li>Help Center</li>
-                <li>Privacy Policy</li>
-                <li>Terms of Service</li>
-                <li>Insurance</li>
-                <li>Contact Us</li>
+                <li><button className="hover:text-white transition-colors text-left" onClick={() => alert("Demo: Help Center would open here")}>Help Center</button></li>
+                <li><button className="hover:text-white transition-colors text-left" onClick={() => alert("Demo: Privacy Policy would open here")}>Privacy Policy</button></li>
+                <li><button className="hover:text-white transition-colors text-left" onClick={() => alert("Demo: Terms of Service would open here")}>Terms of Service</button></li>
+                <li><button className="hover:text-white transition-colors text-left" onClick={() => alert("Demo: Insurance info would open here")}>Insurance</button></li>
+                <li><button className="hover:text-white transition-colors text-left" onClick={() => alert("Demo: Contact form would open here")}>Contact Us</button></li>
               </ul>
             </div>
             <div>
@@ -196,10 +196,10 @@ export default function Landing() {
               <div className="space-y-3 text-slate-300">
                 <div className="flex items-center">
                   <Phone className="mr-3 h-4 w-4" />
-                  <span>+1 (800) 123-4567</span>
+                  <button className="hover:text-white transition-colors text-left" onClick={() => alert("Demo: Would dial +91 98765 43210")}>+91 98765 43210</button>
                 </div>
                 <div className="flex items-center">
-                  <span>support@mediconnect.com</span>
+                  <button className="hover:text-white transition-colors text-left" onClick={() => alert("Demo: Would open email to dr.wangyle@teleclinic.com")}>dr.wangyle@teleclinic.com</button>
                 </div>
                 <div className="flex items-center">
                   <Clock className="mr-3 h-4 w-4" />
@@ -209,7 +209,7 @@ export default function Landing() {
             </div>
           </div>
           <div className="border-t border-slate-700 mt-12 pt-8 text-center text-slate-400">
-            <p>&copy; 2024 MediConnect. All rights reserved. Licensed healthcare platform.</p>
+            <p>&copy; 2025 Dr. Wangyle's Teleclinic. All rights reserved. Licensed healthcare platform.</p>
           </div>
         </div>
       </footer>
