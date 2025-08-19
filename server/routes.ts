@@ -22,6 +22,58 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
   await setupAuth(app);
 
+  // Demo login endpoints for client presentation
+  app.post('/api/demo/login', async (req, res) => {
+    const { role } = req.body;
+    
+    try {
+      if (role === 'doctor') {
+        // Demo login as Dr. Wangyle
+        const demoUser = {
+          id: "dr-wangyle-user",
+          firstName: "Dr. Wangyle",
+          lastName: "",
+          email: "dr.wangyle@teleclinic.com",
+          profileImageUrl: null,
+          role: "doctor"
+        };
+        
+        await storage.upsertUser(demoUser);
+        (req.session as any).user = {
+          claims: { sub: demoUser.id },
+          access_token: "demo-token",
+          refresh_token: "demo-refresh",
+          expires_at: Math.floor(Date.now() / 1000) + 3600
+        };
+        
+        res.json({ success: true, user: demoUser });
+      } else {
+        // Demo login as patient
+        const demoUser = {
+          id: `demo-patient-${Date.now()}`,
+          firstName: "Demo",
+          lastName: "Patient",
+          email: "demo.patient@example.com",
+          profileImageUrl: null,
+          role: "patient"
+        };
+        
+        await storage.upsertUser(demoUser);
+        (req.session as any).user = {
+          claims: { sub: demoUser.id },
+          access_token: "demo-token",
+          refresh_token: "demo-refresh",
+          expires_at: Math.floor(Date.now() / 1000) + 3600
+        };
+        
+        res.json({ success: true, user: demoUser });
+      }
+    } catch (error) {
+      console.error("Demo login error:", error);
+      res.status(500).json({ success: false, error: "Demo login failed" });
+    }
+  });
+
   // Auth routes
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
     try {

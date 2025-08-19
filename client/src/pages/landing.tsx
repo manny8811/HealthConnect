@@ -5,11 +5,27 @@ import ConsultationTypes from "@/components/consultation-types";
 
 export default function Landing() {
   const handleGetStarted = () => {
-    window.location.href = "/api/login";
+    // Default to patient demo for now
+    handleDemoLogin("patient");
+  };
+
+  const handleDemoLogin = async (role: string) => {
+    try {
+      const response = await fetch("/api/demo/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ role })
+      });
+      if (response.ok) {
+        window.location.href = "/";
+      }
+    } catch (error) {
+      console.error("Demo login failed:", error);
+    }
   };
 
   const handleEmergencyConsult = () => {
-    window.location.href = "/api/login";
+    handleDemoLogin("patient");
   };
 
   return (
@@ -84,8 +100,8 @@ export default function Landing() {
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Why Choose MediConnect?</h2>
-            <p className="text-xl text-slate-600 max-w-2xl mx-auto">Professional healthcare that puts your convenience and safety first</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Why Choose Dr. Wangyle's Teleclinic?</h2>
+            <p className="text-xl text-slate-600 max-w-2xl mx-auto">Personalized healthcare that puts your convenience and safety first</p>
           </div>
           
           <div className="grid md:grid-cols-3 gap-8">
@@ -119,15 +135,28 @@ export default function Landing() {
       {/* CTA Section */}
       <section className="py-20 bg-slate-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-6">Ready to Get Started?</h2>
-          <p className="text-xl text-slate-600 mb-8">Join thousands of patients who trust MediConnect for their healthcare needs</p>
-          <Button
-            onClick={handleGetStarted}
-            data-testid="button-get-started"
-            className="bg-medical-blue text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors h-auto text-lg"
-          >
-            Get Started Today
-          </Button>
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-6">Ready for Your Demo?</h2>
+          <p className="text-xl text-slate-600 mb-8">Experience Dr. Wangyle's Teleclinic - perfect for client presentations</p>
+          <div className="space-y-4 max-w-md mx-auto">
+            <Button
+              onClick={() => handleDemoLogin("patient")}
+              data-testid="button-demo-patient"
+              className="bg-medical-blue text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors h-auto text-lg w-full"
+            >
+              Demo as Patient
+            </Button>
+            <Button
+              onClick={() => handleDemoLogin("doctor")}
+              data-testid="button-demo-doctor"
+              variant="outline"
+              className="border-medical-blue text-medical-blue hover:bg-blue-50 px-8 py-4 rounded-lg font-semibold transition-colors h-auto text-lg w-full"
+            >
+              Demo as Dr. Wangyle
+            </Button>
+            <p className="text-sm text-slate-500 text-center">
+              No signup required - instant demo access!
+            </p>
+          </div>
         </div>
       </section>
 
@@ -138,9 +167,9 @@ export default function Landing() {
             <div>
               <div className="flex items-center space-x-2 mb-6">
                 <Stethoscope className="text-medical-blue h-8 w-8" />
-                <span className="font-bold text-xl">MediConnect</span>
+                <span className="font-bold text-xl">Dr. Wangyle's Teleclinic</span>
               </div>
-              <p className="text-slate-300 mb-6">Professional telemedicine platform connecting patients with certified healthcare providers worldwide.</p>
+              <p className="text-slate-300 mb-6">Personalized telemedicine practice offering professional medical consultations, prescriptions, and follow-up care.</p>
             </div>
             <div>
               <h3 className="font-semibold text-lg mb-6">Services</h3>

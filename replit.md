@@ -7,10 +7,13 @@ Dr. Wangyle's Teleclinic is a specialized telemedicine platform for Dr. Wangyle'
 The platform focuses on a single-doctor practice, allowing patients to register, book appointments directly with Dr. Wangyle, and receive personalized medical care remotely. Dr. Wangyle can manage appointments, conduct consultations, and issue prescriptions through a dedicated dashboard.
 
 ## Recent Changes (Jan 2025)
+- **Single-Doctor Practice**: Rebranded as "Dr. Wangyle's Teleclinic" for single-doctor practice
 - **Payment System**: Switched from Stripe to Razorpay for Indian market compatibility
 - **Pricing**: Updated to INR currency - Video (₹300/₹450), Audio (₹200/₹300), Chat (₹100/₹200), Platform fee (₹50)
 - **Time Slots**: Implemented 15-minute appointment slots from 9 AM to 6 PM with 10-minute buffers
-- **Demo Mode**: Added dummy UPI payment system for testing without API keys
+- **Demo Mode**: Complete demo system with memory storage and dummy UPI for client presentations
+- **Database**: Switched to in-memory storage for demo mode (no database dependencies)
+- **Authentication**: Added demo login system for instant patient/doctor access
 
 ## User Preferences
 
