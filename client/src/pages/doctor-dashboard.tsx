@@ -22,7 +22,7 @@ export default function DoctorDashboard() {
   const [consultationNotes, setConsultationNotes] = useState("");
 
   useEffect(() => {
-    if (!isLoading && (!user || user.role !== "doctor")) {
+    if (!isLoading && (!user || (user as any).role !== "doctor")) {
       toast({
         title: "Unauthorized",
         description: "Access denied. Doctor credentials required.",
@@ -119,11 +119,11 @@ export default function DoctorDashboard() {
     );
   }
 
-  const todaysAppointments = appointments?.filter((apt: any) => 
+  const todaysAppointments = (appointments as any[])?.filter((apt: any) => 
     new Date(apt.appointmentDate).toDateString() === new Date().toDateString()
   ) || [];
 
-  const upcomingAppointments = appointments?.filter((apt: any) => 
+  const upcomingAppointments = (appointments as any[])?.filter((apt: any) => 
     apt.status === "scheduled" && new Date(apt.appointmentDate) > new Date()
   ) || [];
 
@@ -138,7 +138,7 @@ export default function DoctorDashboard() {
             Doctor Dashboard
           </h1>
           <p className="text-slate-600">
-            Welcome back, Dr. {doctorProfile?.fullName || user?.firstName}
+            Welcome back, Dr. {(doctorProfile as any)?.fullName || (user as any)?.firstName}
           </p>
         </div>
 
@@ -172,7 +172,7 @@ export default function DoctorDashboard() {
                 <Video className="h-8 w-8 text-purple-600" />
                 <div>
                   <p className="text-2xl font-bold text-slate-800">
-                    {appointments?.filter((apt: any) => apt.status === "completed").length || 0}
+                    {(appointments as any[])?.filter((apt: any) => apt.status === "completed").length || 0}
                   </p>
                   <p className="text-sm text-slate-600">Total Patients</p>
                 </div>
@@ -182,10 +182,10 @@ export default function DoctorDashboard() {
           <Card>
             <CardContent className="pt-6">
               <div className="flex items-center space-x-2">
-                <div className={`w-3 h-3 rounded-full ${doctorProfile?.isAvailable ? 'bg-healthcare-green animate-pulse' : 'bg-slate-400'}`}></div>
+                <div className={`w-3 h-3 rounded-full ${(doctorProfile as any)?.isAvailable ? 'bg-healthcare-green animate-pulse' : 'bg-slate-400'}`}></div>
                 <div>
                   <p className="text-lg font-bold text-slate-800">
-                    {doctorProfile?.isAvailable ? 'Available' : 'Offline'}
+                    {(doctorProfile as any)?.isAvailable ? 'Available' : 'Offline'}
                   </p>
                   <p className="text-sm text-slate-600">Status</p>
                 </div>

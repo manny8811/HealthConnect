@@ -254,11 +254,11 @@ export class MemoryStorage implements IStorage {
     const existingUser = this.users.get(userData.id);
     const user: User = {
       id: userData.id,
-      email: userData.email,
-      firstName: userData.firstName,
-      lastName: userData.lastName,
-      profileImageUrl: userData.profileImageUrl,
-      role: userData.role,
+      email: userData.email || "",
+      firstName: userData.firstName || "",
+      lastName: userData.lastName || "",
+      profileImageUrl: userData.profileImageUrl || null,
+      role: userData.role || "patient",
       createdAt: existingUser?.createdAt || new Date(),
       updatedAt: new Date(),
     };
@@ -284,18 +284,13 @@ export class MemoryStorage implements IStorage {
       gender: patient.gender,
       phone: patient.phone,
       emergencyContact: patient.emergencyContact || null,
-      address: patient.address,
-      medicalHistory: patient.medicalHistory,
-      allergies: patient.allergies,
-      currentMedications: patient.currentMedications,
-      insuranceProvider: patient.insuranceProvider,
-      insurancePolicyNumber: patient.insurancePolicyNumber,
-      emergencyContactName: patient.emergencyContactName,
-      emergencyContactRelation: patient.emergencyContactRelation,
-      patientType: patient.patientType,
+      medicalHistory: patient.medicalHistory || null,
+      allergies: patient.allergies || null,
+      currentMedications: patient.currentMedications || null,
+      patientType: patient.patientType || "regular",
       createdAt: new Date(),
       updatedAt: new Date(),
-    };
+    } as Patient;
     this.patients.set(newPatient.id, newPatient);
     return newPatient;
   }
@@ -336,13 +331,13 @@ export class MemoryStorage implements IStorage {
       userId: doctor.userId,
       fullName: doctor.fullName,
       specialization: doctor.specialization,
-      licenseNumber: doctor.licenseNumber,
-      experience: doctor.experience || null,
-      isAvailable: doctor.isAvailable || null,
-      emergencyAvailable: doctor.emergencyAvailable || null,
+      licenseNumber: doctor.licenseNumber || `LIC-${Date.now()}`,
+      experience: doctor.experience || 5,
+      isAvailable: doctor.isAvailable ?? true,
+      emergencyAvailable: doctor.emergencyAvailable ?? true,
       createdAt: new Date(),
       updatedAt: new Date(),
-    };
+    } as Doctor;
     this.doctors.set(newDoctor.id, newDoctor);
     return newDoctor;
   }

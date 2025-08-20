@@ -29,12 +29,15 @@ function DummyUPIPayment({ appointment }: { appointment: any }) {
       const response = await apiRequest("POST", "/api/verify-payment", data);
       return response.json();
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
       toast({
-        title: "Payment Successful",
-        description: "Your appointment has been confirmed!",
+        title: "Payment Successful! 🎉",
+        description: "Your appointment has been confirmed and Dr. Wangyle can see it on his dashboard!",
       });
-      setLocation("/");
+      // Redirect to patient dashboard or confirmation page after delay
+      setTimeout(() => {
+        setLocation("/patient-registration?success=true");
+      }, 2000);
     },
     onError: (error) => {
       if (isUnauthorizedError(error)) {

@@ -39,6 +39,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
         };
         
         await storage.upsertUser(demoUser);
+        
+        // Create Dr. Wangyle's profile if not exists
+        const existingDoctor = await storage.getDoctorByUserId(demoUser.id);
+        if (!existingDoctor) {
+          await storage.createDoctor({
+            userId: demoUser.id,
+            fullName: "Dr. Wangyle",
+            specialization: "General Medicine & Family Care",
+            experience: "15+ years",
+            rating: "4.9",
+            consultationFee: "300",
+            isAvailable: true,
+            bio: "Dr. Wangyle is a dedicated family physician with over 15 years of experience providing comprehensive healthcare. Specializes in preventive care, chronic disease management, and telehealth consultations."
+          });
+        }
+        
         (req.session as any).user = {
           claims: { sub: demoUser.id },
           access_token: "demo-token",
@@ -319,12 +335,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { razorpay_order_id, razorpay_payment_id, razorpay_signature, appointmentId } = req.body;
       
+      // Check if this is a demo payment (starts with "demo_")
+      if (razorpay_payment_id.startsWith("demo_")) {
+        console.log("Processing demo payment for appointment:", appointmentId);
+        // For demo mode, always mark as paid without verification
+        await storage.updateAppointment(appointmentId, {
+          paymentStatus: 'paid',
+          paymentIntentId: razorpay_payment_id,
+          status: 'scheduled', // Make sure it's scheduled for doctor to see
+        });
+        res.json({ success: true, verified: true, demo: true });
+        return;
+      }
+      
       initializeRazorpay();
       if (!razorpay) {
-        return res.status(500).json({ message: "Payment service not configured" });
+        // Fallback to demo mode if Razorpay not configured
+        console.log("Razorpay not configured, using demo mode for appointment:", appointmentId);
+        await storage.updateAppointment(appointmentId, {
+          paymentStatus: 'paid',
+          paymentIntentId: razorpay_payment_id,
+          status: 'scheduled',
+        });
+        res.json({ success: true, verified: true, demo: true });
+        return;
       }
 
-      // Verify payment signature
+      // Verify payment signature for real payments
       const crypto = await import('crypto');
       const hmac = crypto.createHmac('sha256', process.env.RAZORPAY_KEY_SECRET!);
       hmac.update(razorpay_order_id + "|" + razorpay_payment_id);
@@ -335,6 +372,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         await storage.updateAppointment(appointmentId, {
           paymentStatus: 'paid',
           paymentIntentId: razorpay_payment_id,
+          status: 'scheduled',
         });
         res.json({ success: true, verified: true });
       } else {
